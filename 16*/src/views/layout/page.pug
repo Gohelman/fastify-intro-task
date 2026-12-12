@@ -1,0 +1,21 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Лента публикаций
+    style.
+      body {font: 16px/1.6 system-ui; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #173a40}
+      a {color: #07695d}
+      input, textarea {display: block; font: inherit; margin: .4rem 0 1rem; padding: .5rem}
+      .form-floating {display: flex; flex-direction: column-reverse}
+      .alert {border-left: .3rem solid; padding: .75rem; margin-bottom: 1rem}
+      .alert-success {background: #e4f7ed; color: #145a38}
+      .alert-warning {background: #fff1db; color: #814008}
+  body
+    main
+      if flash
+        each messages, type in flash
+          each message in messages
+            .alert(role="status" class="alert-" + type)= message
+      block content

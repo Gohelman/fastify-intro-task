@@ -1,0 +1,7 @@
+extends ../layout/page.pug
+
+block content
+  article
+    h1= post.title
+    p= post.body
+    a(href="/posts/" + post.id + "/edit") Редактировать

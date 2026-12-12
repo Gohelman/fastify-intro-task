@@ -1,0 +1,7 @@
+extends ../layout/page.pug
+
+block content
+  article.container.py-4
+    h1= post.title
+    p(style="white-space: pre-line")= post.body
+    a(href="/posts") Все публикации

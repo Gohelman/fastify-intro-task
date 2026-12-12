@@ -27,7 +27,21 @@ export default async () => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/users/new", (req, reply) => reply.view("src/views/users/new"));
 
+  app.post("/users", ({ body }, reply) => {
+    const { username, email, password, passwordConfirm } = body;
+    if (passwordConfirm !== undefined && passwordConfirm !== password) {
+      return reply.code(422).view("src/views/users/new", { error: "Пароли не совпадают" });
+    }
+    users.push({
+      id: generateId(),
+      username: username.trim(),
+      email: email.trim().toLowerCase(),
+      password: crypto(password),
+    });
+    return reply.redirect("/users");
+  });
   // END
 
   app.get("/users/:id", (req, res) => {

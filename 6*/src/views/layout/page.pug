@@ -1,0 +1,21 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Адресная книга
+    style.
+      body {font: 16px/1.6 system-ui; margin: auto; padding: 1.5rem; max-width: 48rem; color:#19363a}
+      nav {display:flex; gap:1.5rem}
+      a {color:#11685e}
+      header, footer {padding: 1rem 0; border-block: 1px solid #cfe0dd}
+      main {margin: 2rem 0}
+      li {padding: .5rem 0}
+  body
+    header
+      nav
+        a(href="/") Главная
+        a(href="/users") Пользователи
+    main
+      block content
+    footer Адресная книга · Учебный проект

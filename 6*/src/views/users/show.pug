@@ -1,0 +1,6 @@
+extends ../layout/page.pug
+
+block content
+  h1= user.username
+  p
+    a(href="mailto:" + user.email)= user.email

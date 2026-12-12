@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  main.container.py-4
+    form.mb-4(method="get" action="/users")
+      label(for="term") Имя пользователя
+      .input-group
+        input.form-control#term(type="search" name="term" value=term)
+        button.btn.btn-primary(type="submit") Найти
+    if users.length
+      ul.list-group
+        each user in users
+          li.list-group-item
+            a(href="/users/" + user.id)= user.username
+            span.ml-3= user.email

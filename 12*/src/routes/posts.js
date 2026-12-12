@@ -47,6 +47,31 @@ export default (app) => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/posts/new", (req, reply) =>
+    reply.view("src/views/posts/new", { post: {} })
+  );
 
+  const findPost = (id) => posts.find((post) => post.id === id);
+
+  app.get("/posts/:id/edit", ({ params }, reply) => {
+    const post = findPost(params.id);
+    if (!post) return reply.code(404).send("Post not found");
+    return reply.view("src/views/posts/edit", { post, errors: {} });
+  });
+
+  app.post("/posts/:id", ({ params, body }, reply) => {
+    const post = findPost(params.id);
+    if (!post) return reply.code(404).send("Post not found");
+
+    const draft = { id: post.id, title: body.title ?? "", body: body.body ?? "" };
+    const errors = {};
+    if (!draft.title.trim()) errors.title = "Заполните название";
+    if (!draft.body.trim()) errors.body = "Введите текст поста";
+    if (errors.title || errors.body) {
+      return reply.view("src/views/posts/edit", { post: draft, errors });
+    }
+    Object.assign(post, draft);
+    return reply.redirect("/posts");
+  });
   // END
 };

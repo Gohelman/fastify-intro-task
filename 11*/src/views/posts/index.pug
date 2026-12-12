@@ -1,0 +1,11 @@
+extends ../layout/page.pug
+
+block content
+  main.container.py-4
+    h1 Публикации
+    each post in posts
+      p
+        a(href="/posts/" + post.id)= post.title
+    nav(aria-label="Страницы")
+      a.btn.btn-outline-primary(href="/posts?page=" + previous) Назад
+      a.btn.btn-outline-primary(href="/posts?page=" + next) Вперёд

@@ -13,7 +13,14 @@ export default async () => {
   app.get("/", (req, res) => res.view("src/views/index"));
 
   // BEGIN (write your solution here)
-
+  app.get("/users", ({ query }, reply) => {
+    const term = String(query.term ?? "");
+    const needle = term.toLowerCase();
+    const matches = users.filter(({ username }) =>
+      username.toLowerCase().includes(needle)
+    );
+    return reply.view("src/views/users/index", { term, users: matches });
+  });
   // END
 
   app.get("/users/:id", (req, res) => {

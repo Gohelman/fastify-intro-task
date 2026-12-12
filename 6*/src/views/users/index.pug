@@ -1,0 +1,9 @@
+extends ../layout/page.pug
+
+block content
+  h1 Пользователи
+  ul
+    each user in users
+      li
+        a(href="/users/" + user.id)= user.username
+        |  — #{user.email}
